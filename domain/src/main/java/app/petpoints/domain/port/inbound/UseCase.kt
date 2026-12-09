@@ -13,7 +13,7 @@ interface SessionUseCase {
 
 interface ProfileUseCase {
     suspend fun createProfile(displayName: String, species: PetSpecies)
-    suspend fun updateProfile(displayName: String, species: PetSpecies, avatarColor: Int?)
+    suspend fun updateProfile(displayName: String, species: PetSpecies)
 }
 
 interface PairingUseCase {
