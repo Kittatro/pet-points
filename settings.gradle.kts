@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Pet Points"
 include(":app")
- 
+include(":domain")
+include(":infrastructure")
