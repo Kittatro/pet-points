@@ -17,7 +17,7 @@ internal object StarterRewards {
     )
 
     fun create(ids: IdGenerator): List<Reward> =
-        templates.map { (title, description, cost) ->
+        templates.map { [title, description, cost] ->
             Reward(
                 id = ids.newId(),
                 title = title,
