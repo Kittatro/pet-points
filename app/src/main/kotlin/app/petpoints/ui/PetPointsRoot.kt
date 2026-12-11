@@ -14,6 +14,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.petpoints.domain.port.inbound.Session
 import app.petpoints.domain.port.inbound.SessionUseCase
+import app.petpoints.ui.onboarding.CreateProfileScreen
+import app.petpoints.ui.onboarding.PairingScreen
+import app.petpoints.ui.onboarding.WaitingForPartnerScreen
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,10 +53,10 @@ fun PetPointsRoot(viewModel: RootViewModel = androidx.hilt.lifecycle.viewmodel.c
 
     when (val s = session) {
         Session.Loading -> Centered { CircularProgressIndicator() }
-        is Session.NeedsProfile -> Centered { Text("Create your profile (commit 14)") }
-        is Session.NeedsCouple -> Centered { Text("Hi ${s.profile.displayName}! Pair up (commit 14)") }
-        is Session.WaitingForPartner -> Centered { Text("Waiting for your partner. Code: ${s.couple.inviteCode}") }
-        is Session.Paired -> Centered { Text("Paired with ${s.partner.displayName} (tabs in commit 15)") }
+        is Session.NeedsProfile -> CreateProfileScreen()
+        is Session.NeedsCouple -> PairingScreen(s.profile)
+        is Session.WaitingForPartner -> WaitingForPartnerScreen(s.couple.inviteCode)
+        is Session.Paired -> Centered { Text("Paired with ${s.partner.displayName}") }
     }
 }
 
