@@ -56,7 +56,7 @@ fun PetPointsRoot(viewModel: RootViewModel = androidx.hilt.lifecycle.viewmodel.c
         is Session.NeedsProfile -> CreateProfileScreen()
         is Session.NeedsCouple -> PairingScreen(s.profile)
         is Session.WaitingForPartner -> WaitingForPartnerScreen(s.couple.inviteCode)
-        is Session.Paired -> Centered { Text("Paired with ${s.partner.displayName}") }
+        is Session.Paired -> MainTabs(s)
     }
 }
 
