@@ -1,10 +1,20 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+import kotlin.apply
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+}
+
+/**
+ * Key and password for signing the APK, read from local.properties
+ */
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -26,14 +36,30 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+    signingConfigs {
+        create("release") {
+            fun setting(env: String, key: String): String? =
+                System.getenv(env) ?: localProperties.getProperty(key)
+            val storePath = setting("RELEASE_STORE_FILE", "release.storeFile")
+            if (storePath != null) {
+                storeFile = file(storePath)
+                storePassword = setting("RELEASE_STORE_PASSWORD", "release.storePassword")
+                keyAlias = setting("RELEASE_KEY_ALIAS", "release.keyAlias")
+                keyPassword = setting("RELEASE_KEY_PASSWORD", "release.keyPassword")
             }
         }
     }
+    buildTypes {
+        release {
+            optimization {
+                enable = false
+            }
+
+            val release = signingConfigs.getByName("release")
+            if (release.storeFile != null) signingConfig = release // if no key, unsigned but it still builds
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
