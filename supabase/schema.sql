@@ -103,7 +103,10 @@ alter table public.coupons      enable row level security;
 -- No direct writes from the app, ever (apply_writes does them)
 revoke insert, update, delete, truncate on all tables in schema public from anon, authenticated;
 
--- "Am I a member of this couple?" Runs as owner so it can read `couples` itself
+grant usage on schema public to authenticated;
+grant select on public.profiles, public.couples, public.transactions, public.rewards, public.coupons to authenticated;
+
+-- "Am I a member of this couple?" Runs as owner so it can read `couples` itself.
 create or replace function private.is_member(cid text) returns boolean
 language sql stable security definer set search_path = '' as $$
     select exists (
