@@ -22,8 +22,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.petpoints.domain.port.inbound.Session
+import app.petpoints.ui.history.HistoryScreen
 import app.petpoints.ui.owner.OwnerScreen
 import app.petpoints.ui.pet.PetScreen
+import app.petpoints.ui.rewards.RewardsScreen
 
 /** The four tabs of v0.1. Replaced by the five-page pager in commit 29. */
 private enum class Tab(val label: String, val icon: ImageVector) {
@@ -55,8 +57,8 @@ fun MainTabs(session: Session.Paired) {
             when (selected) {
                 Tab.ME -> PetScreen(session)
                 Tab.PARTNER -> OwnerScreen(session)
-                Tab.REWARDS -> Placeholder("Not implemented yet")
-                Tab.HISTORY -> Placeholder("Not implemented yet")
+                Tab.REWARDS -> RewardsScreen(session)
+                Tab.HISTORY -> HistoryScreen(session)
             }
         }
     }
