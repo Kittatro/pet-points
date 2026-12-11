@@ -8,10 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.petpoints.domain.port.inbound.Session
 import app.petpoints.domain.port.inbound.SessionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -36,10 +36,16 @@ class RootViewModel @Inject constructor(
 /**
  * State-driven navigation, the screen shown is a function of the [Session]
  *
- * When the partner joins, the backend pushes the change and the app moves on by itself.
+ * When the partner joins, the backend pushes the change and the app moves on by itself
  */
 @Composable
-fun PetPointsRoot(viewModel: RootViewModel = hiltViewModel()) {
+fun PetPointsRoot(viewModel: RootViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
+    checkNotNull<androidx.lifecycle.ViewModelStoreOwner>(LocalViewModelStoreOwner.current) {
+            "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+        },
+    null
+)
+) {
     val session by viewModel.session.collectAsStateWithLifecycle()
 
     when (val s = session) {

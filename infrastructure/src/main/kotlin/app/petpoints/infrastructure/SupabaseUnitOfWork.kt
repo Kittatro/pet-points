@@ -60,7 +60,7 @@ private class SupabaseWriteScope : WriteScope {
     private inline fun <reified T> json(value: T): JsonElement = DbJson.encodeToJsonElement(value)
 
     override fun saveProfile(profile: UserProfile) =
-        add("save_profile") { (json(profile.toRow()) as JsonObject).forEach { [k, v] -> put(k, v) } }
+        add("save_profile") { (json(profile.toRow()) as JsonObject).forEach { (k, v) -> put(k, v) } }
 
     override fun createCouple(couple: Couple) = add("create_couple") {
         put("couple_id", couple.id.value)
